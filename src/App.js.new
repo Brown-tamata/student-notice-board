@@ -1,0 +1,21 @@
+import React, { useEffect, useState } from "react";
+
+function App() {
+  const [notice, setNotice] = useState("");
+
+  useEffect(() => {
+    fetch("/api/notice")
+      .then(res => res.json())
+      .then(data => setNotice(data.message))
+      .catch(err => setNotice("Error loading notice: " + err.message));
+  }, []);
+
+  return (
+    <div style={{ padding: "20px" }}>
+      <h1>📢 Student Notice Board</h1>
+      <p>{notice}</p>
+    </div>
+  );
+}
+
+export default App;
